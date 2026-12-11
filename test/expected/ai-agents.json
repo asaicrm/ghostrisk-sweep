@@ -1,0 +1,281 @@
+{
+  "status": "look",
+  "counts": {
+    "investigate": 0,
+    "look": 22,
+    "info": 3
+  },
+  "exitCode": 1,
+  "findings": [
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'filesystem' downloads and runs the latest version of @modelcontextprotocol/server-filesystem each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)",
+        "npx -y @modelcontextprotocol/server-filesystem /Users/dev"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-broad-filesystem",
+      "severity": "look",
+      "title": "'filesystem' can read and change the entire home folder",
+      "detail": "Limit filesystem MCP servers to the project folders they need.",
+      "evidence": [
+        "Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)",
+        "/Users/dev"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-secret-plaintext",
+      "severity": "look",
+      "title": "API key or password stored in plain text for 'postgres'",
+      "detail": "Anyone or anything that can read this file, including other AI agents, can use these credentials. Move them to a secrets manager or an environment variable set outside the file, and rotate them.",
+      "evidence": [
+        "Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)",
+        "argument 3: Database connection string with password"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'postgres' downloads and runs the latest version of @modelcontextprotocol/server-postgres each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)",
+        "npx -y @modelcontextprotocol/server-postgres [redacted]"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'desktop-commander' downloads and runs the latest version of @wonderwhy-er/desktop-commander@latest each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)",
+        "npx @wonderwhy-er/desktop-commander@latest"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-shell-server",
+      "severity": "look",
+      "title": "'desktop-commander' lets the AI run commands on this computer",
+      "detail": "An agent with a shell can do anything this user can. Combined with auto-approve settings, it acts without asking.",
+      "evidence": [
+        "Claude Desktop (~/Library/Application Support/Claude/claude_desktop_config.json)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-secret-plaintext",
+      "severity": "look",
+      "title": "API key or password stored in plain text for 'stripe'",
+      "detail": "Anyone or anything that can read this file, including other AI agents, can use these credentials. Move them to a secrets manager or an environment variable set outside the file, and rotate them.",
+      "evidence": [
+        "Cursor (~/.cursor/mcp.json)",
+        "argument 4: Stripe secret key"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'stripe' downloads and runs the latest version of @stripe/mcp each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "Cursor (~/.cursor/mcp.json)",
+        "npx -y @stripe/mcp --tools=all --api-key=[redacted]"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-secret-plaintext",
+      "severity": "look",
+      "title": "API key or password stored in plain text for 'remote-docs'",
+      "detail": "Anyone or anything that can read this file, including other AI agents, can use these credentials. Move them to a secrets manager or an environment variable set outside the file, and rotate them.",
+      "evidence": [
+        "Cursor (~/.cursor/mcp.json)",
+        "header Authorization: Anthropic API key"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-http-remote",
+      "severity": "look",
+      "title": "'remote-docs' connects over unencrypted HTTP",
+      "detail": "Traffic to this MCP server, including anything the agent sends, can be read on the network.",
+      "evidence": [
+        "Cursor (~/.cursor/mcp.json)",
+        "http://docs-mcp.example.com/sse"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-secret-plaintext",
+      "severity": "look",
+      "title": "API key or password stored in plain text for 'slack'",
+      "detail": "Anyone or anything that can read this file, including other AI agents, can use these credentials. Move them to a secrets manager or an environment variable set outside the file, and rotate them.",
+      "evidence": [
+        "Cursor (~/.cursor/mcp.json)",
+        "SLACK_BOT_TOKEN: Slack token"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'slack' downloads and runs the latest version of @modelcontextprotocol/server-slack each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "Cursor (~/.cursor/mcp.json)",
+        "npx -y @modelcontextprotocol/server-slack"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-claude-bypass",
+      "severity": "look",
+      "title": "Claude Code is set to skip all permission prompts",
+      "detail": "In bypass mode the agent edits files and runs commands without asking. Use it only in isolated environments.",
+      "evidence": [
+        "Claude Code settings (~/.claude/settings.json)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-claude-bash-allow",
+      "severity": "look",
+      "title": "Claude Code may run any shell command without asking",
+      "detail": "The permission list pre-approves every Bash command.",
+      "evidence": [
+        "Claude Code settings (~/.claude/settings.json)",
+        "permissions.allow: Bash"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-codex-never-ask",
+      "severity": "look",
+      "title": "Codex CLI never asks before acting",
+      "detail": "approval_policy is 'never', so commands run without confirmation.",
+      "evidence": [
+        "OpenAI Codex CLI (~/.codex/config.toml)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-codex-full-access",
+      "severity": "look",
+      "title": "Codex CLI sandbox is turned off",
+      "detail": "sandbox_mode is 'danger-full-access', giving the agent unrestricted access to files and network.",
+      "evidence": [
+        "OpenAI Codex CLI (~/.codex/config.toml)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'context7' downloads and runs the latest version of @upstash/context7-mcp each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "OpenAI Codex CLI (~/.codex/config.toml)",
+        "npx -y @upstash/context7-mcp"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-vscode-autoapprove",
+      "severity": "look",
+      "title": "VS Code's AI agent auto-approves all tools",
+      "detail": "Tool calls, including terminal commands, run without confirmation.",
+      "evidence": [
+        "VS Code settings (~/Library/Application Support/Code/User/settings.json)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-cline-autoapprove",
+      "severity": "look",
+      "title": "Cline auto-approves tools on 'git'",
+      "detail": "These tools run without asking: git_commit, git_push",
+      "evidence": [
+        "Cline (~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-unpinned-package",
+      "severity": "look",
+      "title": "'git' downloads and runs the latest version of mcp-server-git each time",
+      "detail": "If that package is ever compromised, the new code runs automatically with this user's access. Pin a specific version.",
+      "evidence": [
+        "Cline (~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json)",
+        "uvx mcp-server-git"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "pattern-unsupervised-agent",
+      "severity": "look",
+      "title": "An AI agent can act on systems without asking first",
+      "detail": "Auto-approve is on and the agent has command or data access. This is the setup where a single bad instruction, or text hidden in a web page or document, does real damage.",
+      "evidence": [
+        "auto-approve: Claude Code, Claude Code shell, Codex, VS Code agent, Cline git",
+        "command access: desktop-commander",
+        "data access: postgres, stripe"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-local-model-11434",
+      "severity": "look",
+      "title": "Ollama is reachable from the network",
+      "detail": "The local model server listens on 0.0.0.0, so other devices on the network can use it without a password.",
+      "evidence": [
+        "0.0.0.0:11434 (ollama)"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-inventory",
+      "severity": "info",
+      "title": "8 MCP servers configured in AI tools",
+      "detail": "MCP servers give AI agents tools: files, browsers, databases, other apps.",
+      "evidence": [
+        "Claude Desktop: filesystem, postgres, desktop-commander",
+        "Cursor: stripe, remote-docs, slack",
+        "OpenAI Codex CLI: context7",
+        "Cline: git"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-config-unreadable",
+      "severity": "info",
+      "title": "Windsurf settings couldn't be read",
+      "detail": "File is not valid JSON.",
+      "evidence": [
+        "~/.codeium/windsurf/mcp_config.json"
+      ]
+    },
+    {
+      "module": "ai-agents",
+      "id": "ai-data-access",
+      "severity": "info",
+      "title": "AI agents can reach databases or cloud services",
+      "detail": "Review what each of these can read and change.",
+      "evidence": [
+        "postgres",
+        "stripe"
+      ]
+    }
+  ]
+}

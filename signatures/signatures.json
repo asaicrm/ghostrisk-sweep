@@ -1,0 +1,555 @@
+{
+  "version": "2026.12.1",
+  "sources": [
+    "FBI PSA I-101326-PSA (Oct 2026): TinyPilot, PiKVM, GL.iNet and other KVM-over-IP devices; Splashtop and RMM tools",
+    "MITRE ATT&CK T1219.003 Remote Access Hardware; DET0159",
+    "SANS ISC diary 32824 'Detecting IP KVMs' (Mar 2026)",
+    "Grumpy Goose Labs KVM indicator notes (Nov 2025)"
+  ],
+  "kvm": {
+    "usb": [
+      {
+        "id": "tinypilot",
+        "name": "TinyPilot KVM",
+        "match": {
+          "manufacturer": "tinypilot"
+        },
+        "severity": "investigate"
+      },
+      {
+        "id": "tinypilot-serial",
+        "name": "TinyPilot KVM (default serial)",
+        "match": {
+          "serial": "6b65796d696d6570690"
+        },
+        "severity": "investigate"
+      },
+      {
+        "id": "pikvm-serial",
+        "name": "PiKVM (default serial)",
+        "match": {
+          "vid": "1d6b",
+          "pid": "0104",
+          "serial": "CAFEBABE"
+        },
+        "severity": "investigate"
+      },
+      {
+        "id": "nanokvm",
+        "name": "Sipeed NanoKVM",
+        "match": {
+          "vid": "3346",
+          "pid": "1009"
+        },
+        "severity": "investigate"
+      },
+      {
+        "id": "linux-gadget",
+        "name": "Linux USB composite gadget (used by PiKVM, TinyPilot and other single-board KVMs)",
+        "match": {
+          "vid": "1d6b",
+          "pid": "0104"
+        },
+        "severity": "look"
+      }
+    ],
+    "nameKeywords": [
+      "pikvm",
+      "tinypilot",
+      "nanokvm",
+      "jetkvm",
+      "gl.inet",
+      "gl-inet",
+      "glinet",
+      "comet kvm",
+      "blikvm",
+      "kvm over ip",
+      "ip-kvm",
+      "ipkvm"
+    ],
+    "displayKeywords": [
+      "pikvm",
+      "tinypilot",
+      "nanokvm",
+      "jetkvm",
+      "blikvm",
+      "gl.inet",
+      "gl-inet",
+      "cafebabe"
+    ]
+  },
+  "remoteAccess": [
+    {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "patterns": [
+        "anydesk"
+      ]
+    },
+    {
+      "id": "teamviewer",
+      "name": "TeamViewer",
+      "patterns": [
+        "teamviewer"
+      ]
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "patterns": [
+        "rustdesk"
+      ]
+    },
+    {
+      "id": "chrome-remote-desktop",
+      "name": "Chrome Remote Desktop",
+      "patterns": [
+        "remoting_host",
+        "chrome remote desktop",
+        "chromeremotedesktop"
+      ]
+    },
+    {
+      "id": "splashtop",
+      "name": "Splashtop",
+      "patterns": [
+        "splashtop",
+        "srstreamer",
+        "srservice"
+      ]
+    },
+    {
+      "id": "parsec",
+      "name": "Parsec",
+      "patterns": [
+        "parsecd",
+        "parsec.app",
+        "parsec"
+      ]
+    },
+    {
+      "id": "anyviewer",
+      "name": "AnyViewer",
+      "patterns": [
+        "anyviewer"
+      ]
+    },
+    {
+      "id": "screenconnect",
+      "name": "ConnectWise ScreenConnect",
+      "patterns": [
+        "screenconnect",
+        "connectwisecontrol"
+      ]
+    },
+    {
+      "id": "logmein",
+      "name": "LogMeIn / GoTo",
+      "patterns": [
+        "logmein",
+        "gotoassist",
+        "goto resolve",
+        "gotoresolve"
+      ]
+    },
+    {
+      "id": "ultraviewer",
+      "name": "UltraViewer",
+      "patterns": [
+        "ultraviewer"
+      ]
+    },
+    {
+      "id": "ammyy",
+      "name": "Ammyy Admin",
+      "patterns": [
+        "ammyy"
+      ]
+    },
+    {
+      "id": "nomachine",
+      "name": "NoMachine",
+      "patterns": [
+        "nomachine",
+        "nxserver",
+        "nxnode"
+      ]
+    },
+    {
+      "id": "vnc",
+      "name": "VNC server",
+      "patterns": [
+        "realvnc",
+        "vncserver",
+        "tightvnc",
+        "tvnserver",
+        "ultravnc",
+        "winvnc",
+        "tigervnc",
+        "x11vnc"
+      ]
+    },
+    {
+      "id": "meshcentral",
+      "name": "MeshCentral agent",
+      "patterns": [
+        "meshagent",
+        "meshcentral"
+      ]
+    },
+    {
+      "id": "zoho-assist",
+      "name": "Zoho Assist",
+      "patterns": [
+        "zohoassist",
+        "zoho assist",
+        "zaservice"
+      ]
+    },
+    {
+      "id": "dwservice",
+      "name": "DWService",
+      "patterns": [
+        "dwagent",
+        "dwservice"
+      ]
+    },
+    {
+      "id": "remote-utilities",
+      "name": "Remote Utilities",
+      "patterns": [
+        "rutserv",
+        "remote utilities"
+      ]
+    },
+    {
+      "id": "supremo",
+      "name": "Supremo",
+      "patterns": [
+        "supremo"
+      ]
+    },
+    {
+      "id": "hoptodesk",
+      "name": "HopToDesk",
+      "patterns": [
+        "hoptodesk"
+      ]
+    },
+    {
+      "id": "getscreen",
+      "name": "Getscreen.me",
+      "patterns": [
+        "getscreen"
+      ]
+    },
+    {
+      "id": "atera",
+      "name": "Atera agent",
+      "patterns": [
+        "ateraagent",
+        "atera"
+      ]
+    },
+    {
+      "id": "level",
+      "name": "Level RMM",
+      "patterns": [
+        "level-remote",
+        "levelrmm"
+      ]
+    },
+    {
+      "id": "action1",
+      "name": "Action1",
+      "patterns": [
+        "action1"
+      ]
+    },
+    {
+      "id": "jump-desktop",
+      "name": "Jump Desktop",
+      "patterns": [
+        "jump desktop",
+        "jumpdesktop"
+      ]
+    }
+  ],
+  "consumerVpn": [
+    {
+      "id": "astrill",
+      "name": "Astrill VPN",
+      "patterns": [
+        "astrill"
+      ],
+      "note": "Named in multiple North Korean IT worker investigations."
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "patterns": [
+        "nordvpn"
+      ]
+    },
+    {
+      "id": "expressvpn",
+      "name": "ExpressVPN",
+      "patterns": [
+        "expressvpn"
+      ]
+    },
+    {
+      "id": "surfshark",
+      "name": "Surfshark",
+      "patterns": [
+        "surfshark"
+      ]
+    },
+    {
+      "id": "protonvpn",
+      "name": "Proton VPN",
+      "patterns": [
+        "protonvpn",
+        "proton vpn"
+      ]
+    },
+    {
+      "id": "pia",
+      "name": "Private Internet Access",
+      "patterns": [
+        "private internet access",
+        "pia-client",
+        "pia-daemon"
+      ]
+    },
+    {
+      "id": "cyberghost",
+      "name": "CyberGhost",
+      "patterns": [
+        "cyberghost"
+      ]
+    },
+    {
+      "id": "mullvad",
+      "name": "Mullvad",
+      "patterns": [
+        "mullvad"
+      ]
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "patterns": [
+        "windscribe"
+      ]
+    },
+    {
+      "id": "hotspot-shield",
+      "name": "Hotspot Shield",
+      "patterns": [
+        "hotspot shield",
+        "hotspotshield",
+        "hsscp"
+      ]
+    },
+    {
+      "id": "tunnelbear",
+      "name": "TunnelBear",
+      "patterns": [
+        "tunnelbear"
+      ]
+    },
+    {
+      "id": "ipvanish",
+      "name": "IPVanish",
+      "patterns": [
+        "ipvanish"
+      ]
+    },
+    {
+      "id": "hideme",
+      "name": "hide.me",
+      "patterns": [
+        "hide.me",
+        "hideme"
+      ]
+    },
+    {
+      "id": "psiphon",
+      "name": "Psiphon",
+      "patterns": [
+        "psiphon"
+      ]
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern",
+      "patterns": [
+        "lantern"
+      ]
+    },
+    {
+      "id": "hola",
+      "name": "Hola VPN",
+      "patterns": [
+        "hola vpn",
+        "holavpn"
+      ]
+    },
+    {
+      "id": "urban-vpn",
+      "name": "Urban VPN",
+      "patterns": [
+        "urban vpn",
+        "urbanvpn"
+      ]
+    }
+  ],
+  "mouseJigglers": [
+    {
+      "id": "move-mouse",
+      "name": "Move Mouse",
+      "patterns": [
+        "move mouse",
+        "movemouse"
+      ]
+    },
+    {
+      "id": "jiggler",
+      "name": "Mouse Jiggler",
+      "patterns": [
+        "jiggler",
+        "mousejiggle",
+        "mouse jiggle"
+      ]
+    },
+    {
+      "id": "wiggle",
+      "name": "Wiggle/automation clicker",
+      "patterns": [
+        "autoclicker",
+        "auto clicker",
+        "opautoclicker"
+      ]
+    }
+  ],
+  "ai": {
+    "secretValuePatterns": [
+      {
+        "label": "Anthropic API key",
+        "pattern": "^sk-ant-[A-Za-z0-9_-]{10,}"
+      },
+      {
+        "label": "OpenAI-style API key",
+        "pattern": "^sk-[A-Za-z0-9_-]{16,}"
+      },
+      {
+        "label": "Stripe secret key",
+        "pattern": "^(sk|rk)_(live|test)_[A-Za-z0-9]{10,}"
+      },
+      {
+        "label": "GitHub token",
+        "pattern": "^gh[pousr]_[A-Za-z0-9]{20,}"
+      },
+      {
+        "label": "GitHub fine-grained token",
+        "pattern": "^github_pat_[A-Za-z0-9_]{20,}"
+      },
+      {
+        "label": "Slack token",
+        "pattern": "^xox[abprs]-[A-Za-z0-9-]{10,}"
+      },
+      {
+        "label": "AWS access key",
+        "pattern": "^AKIA[0-9A-Z]{16}$"
+      },
+      {
+        "label": "Google API key",
+        "pattern": "^AIza[0-9A-Za-z_-]{30,}"
+      },
+      {
+        "label": "GitLab token",
+        "pattern": "^glpat-[A-Za-z0-9_-]{16,}"
+      },
+      {
+        "label": "npm token",
+        "pattern": "^npm_[A-Za-z0-9]{30,}"
+      },
+      {
+        "label": "Database connection string with password",
+        "pattern": "^(postgres|postgresql|mysql|mongodb(\\+srv)?|redis)://[^\\s:@/]+:[^\\s@]+@"
+      }
+    ],
+    "placeholderPattern": "^(\\$\\{?[A-Za-z_][A-Za-z0-9_]*\\}?|<[^>]+>|your[_-].*|xxx+|changeme|\\*+|)$",
+    "shellLikeServerPatterns": [
+      "shell",
+      "terminal",
+      "exec",
+      "desktop-commander",
+      "desktop_commander",
+      "computer-use",
+      "computer_use",
+      "run-command",
+      "commandline",
+      "cmd"
+    ],
+    "dataServerPatterns": [
+      "postgres",
+      "mysql",
+      "mongodb",
+      "redis",
+      "snowflake",
+      "bigquery",
+      "supabase",
+      "sqlite",
+      "aws",
+      "gcp",
+      "azure",
+      "kubernetes",
+      "kubectl",
+      "stripe",
+      "salesforce"
+    ],
+    "packageRunners": [
+      "npx",
+      "bunx",
+      "uvx",
+      "pnpx",
+      "pnpm",
+      "yarn"
+    ],
+    "localModelPorts": [
+      {
+        "port": 11434,
+        "name": "Ollama"
+      },
+      {
+        "port": 1234,
+        "name": "LM Studio"
+      },
+      {
+        "port": 8080,
+        "name": "llama.cpp server",
+        "requireProcess": [
+          "llama-server",
+          "llama.cpp",
+          "server"
+        ]
+      }
+    ],
+    "secretKeyTokens": [
+      "key",
+      "apikey",
+      "token",
+      "secret",
+      "password",
+      "passwd",
+      "pwd",
+      "pat",
+      "auth",
+      "credential",
+      "credentials",
+      "privatekey"
+    ]
+  }
+}

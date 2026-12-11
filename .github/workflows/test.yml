@@ -1,0 +1,93 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - name: dist is up to date
+        run: git diff --exit-code -- dist test/expected
+
+  windows:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fixtures match the reference engine
+        shell: pwsh
+        run: |
+          $exe = '${{ matrix.shell }}'
+          $cases = Get-Content test/cases.json -Raw | ConvertFrom-Json
+          foreach ($c in $cases) {
+            $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'dist/ghostrisk-sweep-windows.ps1', '-ObservationsFile', "test/fixtures/$($c.fixture).json", '-Json', "$env:RUNNER_TEMP/$($c.name).json", '-Quiet')
+            if ($c.options.allow) { $a += @('-Allow', ($c.options.allow -join ',')) }
+            if ($c.options.expectedTimezones) { $a += @('-ExpectedTimezone', ($c.options.expectedTimezones -join ',')) }
+            & $exe @a
+            $code = $LASTEXITCODE
+            node scripts/compare.js $c.name "$env:RUNNER_TEMP/$($c.name).json" $code
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+      - name: Intune detection copy prints one line
+        shell: pwsh
+        run: |
+          $out = & ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File dist/ghostrisk-sweep-intune-detect.ps1 -ObservationsFile test/fixtures/laptop-farm.json
+          $code = $LASTEXITCODE
+          "$out"
+          if ($code -ne 1 -or @($out).Count -ne 1 -or -not "$out".StartsWith('GhostRisk Sweep: investigate')) { exit 1 }
+          $out = & ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File dist/ghostrisk-sweep-intune-detect.ps1 -ObservationsFile test/fixtures/clean.json
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          exit 0
+      - name: Live scan of the runner
+        shell: pwsh
+        run: |
+          & ${{ matrix.shell }} -NoProfile -ExecutionPolicy Bypass -File dist/ghostrisk-sweep-windows.ps1 -Json "$env:RUNNER_TEMP/live.json" -DumpObservations "$env:RUNNER_TEMP/obs.json"
+          $code = $LASTEXITCODE
+          "exit code: $code"
+          if ($code -gt 2) { exit 1 }
+          $r = Get-Content "$env:RUNNER_TEMP/live.json" -Raw | ConvertFrom-Json
+          "status: $($r.status), findings: $($r.findings.Count)"
+          exit 0
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fixtures match the reference engine
+        run: |
+          set -u
+          run_case() {
+            name="$1"; shift
+            ./dist/ghostrisk-sweep-macos.sh --json "$RUNNER_TEMP/$name.json" --quiet "$@" && code=0 || code=$?
+            node scripts/compare.js "$name" "$RUNNER_TEMP/$name.json" "$code"
+          }
+          run_case clean --observations test/fixtures/clean.json
+          run_case laptop-farm --observations test/fixtures/laptop-farm.json
+          run_case laptop-farm-allowlisted --observations test/fixtures/laptop-farm.json --allow anydesk,RustDesk --expected-tz America/
+          run_case ai-agents --observations test/fixtures/ai-agents.json
+          # Jamf-style call: three positional arguments, then one option per parameter field.
+          ./dist/ghostrisk-sweep-macos.sh / "$(hostname)" runner "--observations test/fixtures/laptop-farm.json" "--summary" "" && code=0 || code=$?
+          test "$code" -eq 2
+      - name: Live scan of the runner
+        run: |
+          sudo ./dist/ghostrisk-sweep-macos.sh --json "$RUNNER_TEMP/live.json" --dump-observations "$RUNNER_TEMP/obs.json" && code=0 || code=$?
+          echo "exit code: $code"
+          test "$code" -le 2
+          node -e 'const o=require(process.argv[1]); console.log("usb", o.usb.length, "procs", o.processes.length, "apps", o.apps.length, "tz", o.host.timezone)' "$RUNNER_TEMP/obs.json"

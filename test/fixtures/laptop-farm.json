@@ -1,0 +1,14 @@
+{
+  "host": { "hostname": "CORP-LT-0412", "os": "Windows", "osVersion": "11 23H2", "timezone": "Asia/Shanghai" },
+  "usb": [
+    { "name": "Composite KVM Input", "manufacturer": "PiKVM", "vid": "1d6b", "pid": "0104", "serial": "CAFEBABE" },
+    { "name": "USB Input Device", "manufacturer": "Logitech", "vid": "046d", "pid": "c52b" }
+  ],
+  "displays": [{ "name": "PiKVM V3", "manufacturer": "PKV" }],
+  "processes": ["explorer.exe", "AnyDesk.exe", "astrill.exe", "Move Mouse.exe", "Teams.exe", "rustdesk.exe"],
+  "apps": ["AnyDesk", "Astrill VPN", "Move Mouse", "Microsoft Teams", "RustDesk"],
+  "services": [{ "name": "AnyDesk", "displayName": "AnyDesk Service", "running": true }, { "name": "TeamViewer", "displayName": "TeamViewer", "running": false }],
+  "remote": { "rdpEnabled": true, "remoteSessions": ["RDP-Tcp#3 (active)"] },
+  "network": { "listening": [] },
+  "aiConfigs": []
+}

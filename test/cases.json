@@ -1,0 +1,6 @@
+[
+  { "name": "clean", "fixture": "clean" },
+  { "name": "laptop-farm", "fixture": "laptop-farm" },
+  { "name": "laptop-farm-allowlisted", "fixture": "laptop-farm", "options": { "allow": ["anydesk", "RustDesk"], "expectedTimezones": ["America/"] } },
+  { "name": "ai-agents", "fixture": "ai-agents" }
+]

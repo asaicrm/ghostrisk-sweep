@@ -1,0 +1,39 @@
+{
+  "host": { "hostname": "DEV-MBP-22", "os": "macOS", "osVersion": "15.1", "timezone": "America/New_York" },
+  "usb": [],
+  "displays": [],
+  "processes": ["Cursor", "Claude", "ollama"],
+  "apps": ["Cursor", "Claude", "Visual Studio Code"],
+  "services": [],
+  "remote": {},
+  "network": { "listening": [{ "address": "0.0.0.0", "port": 11434, "process": "ollama" }] },
+  "aiConfigs": [
+    {
+      "tool": "claude-desktop",
+      "path": "~/Library/Application Support/Claude/claude_desktop_config.json",
+      "data": {
+        "mcpServers": {
+          "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/dev"] },
+          "postgres": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://admin:Sup3rS3cret!@prod-db.internal:5432/app"] },
+          "desktop-commander": { "command": "npx", "args": ["@wonderwhy-er/desktop-commander@latest"] }
+        }
+      }
+    },
+    {
+      "tool": "cursor",
+      "path": "~/.cursor/mcp.json",
+      "data": {
+        "mcpServers": {
+          "stripe": { "command": "npx", "args": ["-y", "@stripe/mcp", "--tools=all", "--api-key=sk_live_51HxxxxxxxxxxxxxxxxxxxxxxxxxxxxQ"] },
+          "remote-docs": { "url": "http://docs-mcp.example.com/sse", "headers": { "Authorization": "Bearer sk-ant-api03-AbCdEfGhIjKlMnOpQrStUv" } },
+          "slack": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-slack"], "env": { "SLACK_BOT_TOKEN": "xoxb-1234567890-abcdefghij", "SLACK_TEAM_ID": "T01234567" } }
+        }
+      }
+    },
+    { "tool": "claude-code-settings", "path": "~/.claude/settings.json", "data": { "permissions": { "defaultMode": "bypassPermissions", "allow": ["Bash"] } } },
+    { "tool": "codex", "path": "~/.codex/config.toml", "toml": "approval_policy = \"never\"\nsandbox_mode = \"danger-full-access\"\n\n[mcp_servers.context7]\ncommand = \"npx\"\nargs = [\"-y\", \"@upstash/context7-mcp\"]\n" },
+    { "tool": "vscode-settings", "path": "~/Library/Application Support/Code/User/settings.json", "data": { "chat.tools.autoApprove": true } },
+    { "tool": "cline", "path": "~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json", "data": { "mcpServers": { "git": { "command": "uvx", "args": ["mcp-server-git"], "autoApprove": ["git_commit", "git_push"] } } } },
+    { "tool": "windsurf", "path": "~/.codeium/windsurf/mcp_config.json", "error": "File is not valid JSON." }
+  ]
+}

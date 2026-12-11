@@ -1,0 +1,119 @@
+{
+  "status": "investigate",
+  "counts": {
+    "investigate": 4,
+    "look": 4,
+    "info": 2
+  },
+  "exitCode": 2,
+  "findings": [
+    {
+      "module": "remote-control",
+      "id": "kvm-usb-pikvm-serial",
+      "severity": "investigate",
+      "title": "PiKVM (default serial) connected",
+      "detail": "A KVM-over-IP device lets someone control this computer remotely at the hardware level, invisible to remote-access software. The FBI names these devices in North Korean IT worker laptop farms. Confirm with the employee whether it is approved.",
+      "evidence": [
+        "Composite KVM Input / PiKVM (VID 1d6b, PID 0104)"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "kvm-display",
+      "severity": "investigate",
+      "title": "Display output goes to a KVM-over-IP device",
+      "detail": "The connected 'display' announces itself as a KVM-over-IP device, which captures the screen for remote viewing.",
+      "evidence": [
+        "PiKVM V3 / PKV"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "vpn-astrill",
+      "severity": "investigate",
+      "title": "Astrill VPN is running",
+      "detail": "A consumer VPN hides where this computer is connecting from. Named in multiple North Korean IT worker investigations.",
+      "evidence": [
+        "running: astrill.exe",
+        "installed: Astrill VPN"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "pattern-remote-operation",
+      "severity": "investigate",
+      "title": "Several signs of remote operation together",
+      "detail": "No single sign proves anything, but this combination is typical of a laptop being operated from somewhere else. Review with HR and security before drawing conclusions.",
+      "evidence": [
+        "remote-access software running",
+        "consumer VPN running",
+        "mouse-movement tool running",
+        "active remote session"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "remote-access-anydesk",
+      "severity": "look",
+      "title": "AnyDesk is running",
+      "detail": "Remote-access software lets someone control this computer from elsewhere. If your organization doesn't use AnyDesk, find out why it's here.",
+      "evidence": [
+        "running: AnyDesk.exe",
+        "running: service AnyDesk Service",
+        "installed: AnyDesk"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "remote-access-rustdesk",
+      "severity": "look",
+      "title": "RustDesk is running",
+      "detail": "Remote-access software lets someone control this computer from elsewhere. If your organization doesn't use RustDesk, find out why it's here.",
+      "evidence": [
+        "running: rustdesk.exe",
+        "installed: RustDesk"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "jiggler-move-mouse",
+      "severity": "look",
+      "title": "Move Mouse is running",
+      "detail": "Mouse-movement tools keep a computer looking active while no one is using it.",
+      "evidence": [
+        "running: Move Mouse.exe",
+        "installed: Move Mouse"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "remote-session-active",
+      "severity": "look",
+      "title": "Someone is connected remotely right now",
+      "detail": "An active remote session was found at scan time.",
+      "evidence": [
+        "RDP-Tcp#3 (active)"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "remote-access-teamviewer",
+      "severity": "info",
+      "title": "TeamViewer is installed",
+      "detail": "Remote-access software lets someone control this computer from elsewhere. If your organization doesn't use TeamViewer, find out why it's here.",
+      "evidence": [
+        "installed: service TeamViewer"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "os-remote-enabled",
+      "severity": "info",
+      "title": "Built-in remote access is turned on",
+      "detail": "Common for IT-managed machines. Make sure it's expected for this device.",
+      "evidence": [
+        "Remote Desktop (RDP)"
+      ]
+    }
+  ]
+}

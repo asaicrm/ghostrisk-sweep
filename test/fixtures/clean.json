@@ -1,0 +1,25 @@
+{
+  "host": { "hostname": "MBP-CLEAN", "os": "macOS", "osVersion": "15.2", "timezone": "America/Los_Angeles" },
+  "usb": [
+    { "name": "USB-C Digital AV Multiport Adapter", "manufacturer": "Apple Inc.", "vid": "05ac", "pid": "1460" },
+    { "name": "Magic Keyboard", "manufacturer": "Apple Inc.", "vid": "05ac", "pid": "029c" }
+  ],
+  "displays": [{ "name": "LG HDR 4K", "manufacturer": "LG" }],
+  "processes": ["Finder", "Slack", "Google Chrome", "zoom.us", "Microsoft Teams", "Notion", "Pathfinder Literature Tool", "Patchwork"],
+  "apps": ["Slack", "Google Chrome", "Zoom", "Microsoft Teams", "1Password", "Notion"],
+  "services": [],
+  "remote": { "rdpEnabled": false, "screenSharingEnabled": false, "sshServerEnabled": false, "remoteSessions": [] },
+  "network": { "listening": [{ "address": "127.0.0.1", "port": 11434, "process": "ollama" }] },
+  "aiConfigs": [
+    {
+      "tool": "claude-desktop",
+      "path": "~/Library/Application Support/Claude/claude_desktop_config.json",
+      "data": {
+        "mcpServers": {
+          "github": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-github@2025.4.8"], "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" } },
+          "notes": { "command": "node", "args": ["/Users/dev/projects/notes-mcp/index.js"], "env": { "NOTES_PATH": "/Users/dev/notes" } }
+        }
+      }
+    }
+  ]
+}
