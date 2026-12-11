@@ -43,7 +43,7 @@ $ErrorActionPreference = 'Stop'
 $GhostRiskVersion = '0.1.0'
 $SignaturesJson = @'
 {
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "sources": [
     "FBI PSA I-101326-PSA (Oct 2026): TinyPilot, PiKVM, GL.iNet and other KVM-over-IP devices; Splashtop and RMM tools",
     "MITRE ATT&CK T1219.003 Remote Access Hardware; DET0159",
@@ -166,10 +166,10 @@ $SignaturesJson = @'
       "id": "parsec",
       "name": "Parsec",
       "patterns": [
-        "parsecd",
-        "parsec.app",
-        "parsec"
-      ]
+        "parsec",
+        "parsecd.exe"
+      ],
+      "note": "Not Apple's built-in parsecd process on macOS."
     },
     {
       "id": "anyviewer",

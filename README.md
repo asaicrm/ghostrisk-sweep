@@ -8,7 +8,7 @@ A free, read-only check you run on company laptops to find two kinds of risk:
 One script per platform: PowerShell for Windows, a shell script for macOS. No agent to install, no account, no network calls.
 
 ```
-GhostRisk Sweep 0.1.0 (signatures 2026.12.1)
+GhostRisk Sweep 0.1.0 (signatures 2026.12.2)
 CORP-LT-0412 | Windows 11 23H2 | 2026-12-10T17:02:11.000Z
 
 Result: Investigate. Signs that deserve a careful review with HR and security.

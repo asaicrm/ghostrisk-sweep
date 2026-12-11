@@ -22,7 +22,7 @@ trap '/bin/rm -rf "$work"' EXIT
 /bin/cat > "$work/sweep.js" <<'__GHOSTRISK_JS_END__'
 var GHOSTRISK_VERSION = "0.1.0";
 var GHOSTRISK_SIGNATURES = {
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "sources": [
     "FBI PSA I-101326-PSA (Oct 2026): TinyPilot, PiKVM, GL.iNet and other KVM-over-IP devices; Splashtop and RMM tools",
     "MITRE ATT&CK T1219.003 Remote Access Hardware; DET0159",
@@ -145,10 +145,10 @@ var GHOSTRISK_SIGNATURES = {
       "id": "parsec",
       "name": "Parsec",
       "patterns": [
-        "parsecd",
-        "parsec.app",
-        "parsec"
-      ]
+        "parsec",
+        "parsecd.exe"
+      ],
+      "note": "Not Apple's built-in parsecd process on macOS."
     },
     {
       "id": "anyviewer",

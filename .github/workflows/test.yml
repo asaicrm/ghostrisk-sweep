@@ -63,6 +63,13 @@ jobs:
           $r = Get-Content "$env:RUNNER_TEMP/live.json" -Raw | ConvertFrom-Json
           "status: $($r.status), findings: $($r.findings.Count)"
           exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-windows-${{ matrix.shell }}
+          path: |
+            ${{ runner.temp }}/live.json
+            ${{ runner.temp }}/obs.json
 
   macos:
     runs-on: macos-latest
@@ -91,3 +98,11 @@ jobs:
           echo "exit code: $code"
           test "$code" -le 2
           node -e 'const o=require(process.argv[1]); console.log("usb", o.usb.length, "procs", o.processes.length, "apps", o.apps.length, "tz", o.host.timezone)' "$RUNNER_TEMP/obs.json"
+          sudo chmod a+r "$RUNNER_TEMP/live.json" "$RUNNER_TEMP/obs.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-macos
+          path: |
+            ${{ runner.temp }}/live.json
+            ${{ runner.temp }}/obs.json
