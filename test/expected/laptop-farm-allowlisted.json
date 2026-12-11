@@ -2,7 +2,7 @@
   "status": "investigate",
   "counts": {
     "investigate": 4,
-    "look": 3,
+    "look": 4,
     "info": 4
   },
   "exitCode": 2,
@@ -45,9 +45,20 @@
       "title": "Several signs of remote operation together",
       "detail": "No single sign proves anything, but this combination is typical of a laptop being operated from somewhere else. Review with HR and security before drawing conclusions.",
       "evidence": [
+        "remote-access software running",
         "consumer VPN running",
         "mouse-movement tool running",
         "active remote session"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "remote-access-parsec",
+      "severity": "look",
+      "title": "Parsec is running",
+      "detail": "Remote-access software lets someone control this computer from elsewhere. If your organization doesn't use Parsec, find out why it's here.",
+      "evidence": [
+        "running: parsecd.exe"
       ]
     },
     {

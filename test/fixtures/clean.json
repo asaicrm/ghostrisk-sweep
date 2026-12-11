@@ -38,7 +38,8 @@
     "screensharingd",
     "sshd",
     "rapportd",
-    "ControlCenter"
+    "ControlCenter",
+    "parsec-fbf"
   ],
   "apps": [
     "Slack",

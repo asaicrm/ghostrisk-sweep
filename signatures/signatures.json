@@ -125,7 +125,10 @@
         "parsec",
         "parsecd.exe"
       ],
-      "note": "Not Apple's built-in parsecd process on macOS."
+      "excludeNames": [
+        "parsecd",
+        "parsec-fbf"
+      ]
     },
     {
       "id": "anyviewer",

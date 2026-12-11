@@ -30,6 +30,7 @@ test("laptop farm is flagged investigate", () => {
     assert.ok(ids(r).includes(id), "missing " + id);
   }
   assert.equal(sevOf(r, "remote-access-teamviewer"), "info"); // installed, not running
+  assert.equal(sevOf(r, "remote-access-parsec"), "look"); // Windows parsecd.exe is the real Parsec
   assert.ok(!ids(r).includes("timezone-mismatch"), "timezone only checked when configured");
 });
 

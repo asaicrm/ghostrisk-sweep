@@ -2,7 +2,7 @@
   "status": "investigate",
   "counts": {
     "investigate": 4,
-    "look": 4,
+    "look": 5,
     "info": 2
   },
   "exitCode": 2,
@@ -72,6 +72,16 @@
       "evidence": [
         "running: rustdesk.exe",
         "installed: RustDesk"
+      ]
+    },
+    {
+      "module": "remote-control",
+      "id": "remote-access-parsec",
+      "severity": "look",
+      "title": "Parsec is running",
+      "detail": "Remote-access software lets someone control this computer from elsewhere. If your organization doesn't use Parsec, find out why it's here.",
+      "evidence": [
+        "running: parsecd.exe"
       ]
     },
     {

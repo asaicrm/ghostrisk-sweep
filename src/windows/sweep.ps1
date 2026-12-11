@@ -202,9 +202,15 @@ function Invoke-KvmCheck($obs, $sig, $out) {
   }
 }
 
+function Remove-Excluded($names, $tool) {
+  $ex = @(As-Array (Get-Prop $tool 'excludeNames') | ForEach-Object { ([string]$_).ToLowerInvariant() })
+  if (-not $ex.Count) { return @(As-Array $names) }
+  return @(As-Array $names | Where-Object { $ex -notcontains ([string]$_).ToLowerInvariant() })
+}
+
 function Find-Tool($obs, $tool) {
   $where = New-Object System.Collections.ArrayList
-  $proc = Find-Match (Get-Prop $obs 'processes') $tool.patterns
+  $proc = Find-Match (Remove-Excluded (Get-Prop $obs 'processes') $tool) $tool.patterns
   if ($proc) { [void]$where.Add(@{ kind = 'running'; name = $proc }) }
   foreach ($s in (As-Array (Get-Prop $obs 'services'))) {
     if (Find-Match @([string](Get-Prop $s 'name'), [string](Get-Prop $s 'displayName')) $tool.patterns) {
@@ -214,7 +220,7 @@ function Find-Tool($obs, $tool) {
       break
     }
   }
-  $app = Find-Match (Get-Prop $obs 'apps') $tool.patterns
+  $app = Find-Match (Remove-Excluded (Get-Prop $obs 'apps') $tool) $tool.patterns
   if ($app) { [void]$where.Add(@{ kind = 'installed'; name = $app }) }
   return ,$where
 }

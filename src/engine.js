@@ -114,9 +114,19 @@ var GhostRiskEngine = (function () {
   }
 
   // Look for a tool across running processes, installed apps and services.
+  // Exact names to ignore for a tool, such as Apple's own parsecd and parsec-fbf system processes.
+  function withoutExcluded(names, tool) {
+    var ex = tool.excludeNames || [];
+    if (!ex.length) return names;
+    var lowered = ex.map(lower);
+    return names.filter(function (n) {
+      return lowered.indexOf(lower(n)) < 0;
+    });
+  }
+
   function locateTool(obs, tool) {
     var where = [];
-    var proc = anyMatch(obs.processes || [], tool.patterns);
+    var proc = anyMatch(withoutExcluded(obs.processes || [], tool), tool.patterns);
     if (proc) where.push({ kind: "running", name: proc });
     var svc = null;
     var services = obs.services || [];
@@ -128,7 +138,7 @@ var GhostRiskEngine = (function () {
       }
     }
     if (svc) where.push({ kind: svc.running ? "running" : "installed", name: "service " + (svc.displayName || svc.name) });
-    var app = anyMatch(obs.apps || [], tool.patterns);
+    var app = anyMatch(withoutExcluded(obs.apps || [], tool), tool.patterns);
     if (app) where.push({ kind: "installed", name: app });
     return where;
   }
